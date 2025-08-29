@@ -1,16 +1,16 @@
 "use client"
 
 import React from 'react'
+import SignOut from '@/auth/signout'
 
-const page = () => {
+const page = ({ onSignOut }: { onSignOut: () => void }) => {
   return (
     <>
     
     <div>
-        <h1>Authenticated</h1>
         <div className="bg-black text-green-400 font-mono min-h-screen p-4">
           <div className="max-w-6xl mx-auto">
-            {/* Terminal Header */}
+            {/* Terminal Header */}        <h1>Authenticated</h1>
             <div className="border border-green-400 rounded-t-lg bg-gray-900 px-4 py-2 flex items-center gap-2">
               <div className="flex gap-1">
                 <div className="w-3 h-3 rounded-full bg-red-500"></div>
@@ -54,7 +54,7 @@ const page = () => {
                   <div className="text-xs space-y-1">
                     <div>ONLINE: <span className="text-green-300">1,247</span></div>
                     <div>TODAY: <span className="text-yellow-400">3,891</span></div>
-                    <div>THIS_WEEK: <span className="text-blue-400">27,103</span></div>
+                    <div>THIS_WEEK: <span className="text-yellow-400">27,103</span></div>
                     <div>GROWTH: <span className="text-green-300">+12.3%</span></div>
                   </div>
                 </div>
@@ -123,6 +123,11 @@ const page = () => {
                   />
                   <span className="text-yellow-400 animate-pulse">█</span>
                 </div>
+              </div>
+
+              {/* Sign Out Section */}
+              <div className="mt-8 pt-4 border-t border-green-400 flex justify-end">
+                <SignOut onSignOut={onSignOut} />
               </div>
             </div>
           </div>

@@ -4,22 +4,30 @@ import React from 'react'
 
 interface SignInProps {
   onSignIn: () => void;
+  isLoading?: boolean;
 }
 
-const SignIn = ({ onSignIn }: SignInProps) => {
+const SignIn = ({ onSignIn, isLoading = false }: SignInProps) => {
   const handleSignIn = () => {
     // SECURITY: In production, this would validate credentials and set secure session
     // For demo purposes, calling the parent callback
     // TODO: Replace with proper OAuth2/JWT flow with secure token storage
-    onSignIn();
+    if (!isLoading) {
+      onSignIn();
+    }
   };
 
   return (
     <button 
       onClick={handleSignIn}
-      className="border border-green-400 bg-green-400 text-black px-6 py-2 rounded hover:bg-green-300 transition-colors font-medium text-sm"
+      disabled={isLoading}
+      className={`border border-green-400 px-6 py-2 rounded transition-all font-medium text-sm ${
+        isLoading 
+          ? 'bg-gray-400 text-gray-600 cursor-not-allowed' 
+          : 'bg-green-400 text-black hover:bg-green-300'
+      }`}
     >
-      {'>'} Sign In
+      {isLoading ? 'Signing In...' : '> Sign In'}
     </button>
   )
 }

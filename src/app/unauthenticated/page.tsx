@@ -1,18 +1,27 @@
 "use client"
 
-import React from 'react'
+import SignIn from '@/auth/signin'
+import React, { useState } from 'react'
 
+const Page = ({ onSignIn }: { onSignIn: () => void }) => {
+  const [isLoading, setIsLoading] = useState(false);
 
-const page = () => {
+  const handleSignIn = () => {
+    setIsLoading(true);
+    // Call the parent callback for authentication
+    onSignIn();
+    // Reset loading state after a brief moment for smooth transition
+    setTimeout(() => setIsLoading(false), 100);
+  };
+
   return (
     <>
-        <div>
-            <h1>Unauthenticated</h1>
-        </div>
+
 
     <div className="bg-black text-green-400 font-mono min-h-screen flex items-center justify-center p-4">
       <div className="max-w-4xl w-full">
         {/* Terminal Window */}
+          <h1>Unauthenticated</h1>
         <div className="border border-green-400 rounded-lg bg-gray-900 shadow-2xl">
           {/* Terminal Header */}
           <div className="border-b border-green-400 px-4 py-2 flex items-center justify-between bg-gray-800">
@@ -75,9 +84,7 @@ const page = () => {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-3">
-                <button className="border border-green-400 bg-green-400 text-black px-6 py-2 rounded hover:bg-green-300 transition-colors font-medium text-sm">
-                  {'>'} Sign In
-                </button>
+                <SignIn onSignIn={handleSignIn} isLoading={isLoading} />
                 <button className="border border-green-400 bg-transparent text-green-400 px-6 py-2 rounded hover:bg-green-400 hover:text-black transition-colors font-medium text-sm">
                   {'>'} Create Account
                 </button>
@@ -122,4 +129,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page
