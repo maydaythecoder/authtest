@@ -1,15 +1,17 @@
 "use client"
 
 import React from 'react'
-import { setAuthenticated } from './main'
 
-const SignIn = () => {
+interface SignInProps {
+  onSignIn: () => void;
+}
+
+const SignIn = ({ onSignIn }: SignInProps) => {
   const handleSignIn = () => {
     // SECURITY: In production, this would validate credentials and set secure session
-    // For demo purposes, directly updating the auth state
+    // For demo purposes, calling the parent callback
     // TODO: Replace with proper OAuth2/JWT flow with secure token storage
-    setAuthenticated(true);
-    window.location.reload(); // Force re-render to show authenticated state
+    onSignIn();
   };
 
   return (
